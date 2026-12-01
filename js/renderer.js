@@ -1,4 +1,3 @@
-'use strict'
 
 class Renderer {
   constructor(boardCanvas, nextCanvas) {
@@ -7,12 +6,12 @@ class Renderer {
 
     const margin = CONFIG.PREVIEW_CELL / 2
     nextCanvas.width = 4 * CONFIG.PREVIEW_CELL + 2 * margin
-    nextCanvas.length = 2 * CONFIG.PREVIEW_CELL + 2 * margin
+    nextCanvas.height = 2 * CONFIG.PREVIEW_CELL + 2 * margin
 
     this.updateThemeColors()
   }
   updateThemeColors() {
-    const styles = getComputedStyle(document.document)
+    const styles = getComputedStyle(document.documentElement)
     this.theme = {
       boardBg: styles.getPropertyValue('--board-bg').trim(),
       gridLine: styles.getPropertyValue('--grid-line').trim(),
@@ -24,6 +23,15 @@ class Renderer {
     const board = this.boardCtx.canvas
     board.width = CONFIG.COLS * cell
     board.height = CONFIG.ROWS * cell
+  }
+  render(state) {
+    this.drawBoard(state.grid, state.flashRows, state.flashOn)
+
+    if (state.piece) {
+      this.drawGhost(state.piece, state.ghostDistance)
+      this.drawPiece(state.piece)
+    }
+    this.drawNext(state.nextType)
   }
   //main board
   drawBoard(grid, flashRows, flashOn) {
@@ -65,8 +73,51 @@ class Renderer {
       if (y >= 0) this.drawCell(this.boardCtx, x, y, this.cell, color)
     })
   }
+  drawGhost(piece, distance) {
+    if (distance <= 0) return
+
+    const ctx = this.boardCtx
+    ctx.strokeStyle = COLORS[piece.type]
+    ctx.lineWidth = 2
+    ctx.globalAlpha = 0.5
+
+    piece.forEachBlock((x, y) => {
+      const ghostY = y + distance
+      if (ghostY >= 0) {
+        ctx.strokeRect(x * this.cell + 3, ghostY * this.cell + 3, this.cell - 6, this.cell - 6)
+      }
+    })
+    ctx.globalAlpha = 1
+  }
   drawCell(ctx, x, y, size, color) {
     ctx.fillStyle = color
     ctx.fillRect(x * size + 1, y * size + 1, size - 2, size - 2)
+  }
+  drawNext(type) {
+    const ctx = this.nextCtx
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+    if (!type) return
+
+    const matrix = SHAPES[type]
+    const rows = matrix.filter(row => row.includes(1))
+    const usedCols = matrix[0]
+        .map((_, x) => x)
+        .filter(x => matrix.some(row => row[x]))
+    const firstCol = usedCols[0]
+
+    const size = CONFIG.PREVIEW_CELL
+    const width = usedCols.length * size
+    const height = rows.length * size
+    const offsetX = (ctx.canvas.width - width) / 2
+    const offsetY = (ctx.canvas.height - height) / 2
+
+    ctx.save()
+    ctx.translate(offsetX, offsetY)
+    rows.forEach((row, y) => {
+        row.forEach((value, x) => {
+            if (value) this.drawCell(ctx, x - firstCol, y, size, COLORS[type])
+        })
+    });
+    ctx.restore()
   }
 }

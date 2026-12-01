@@ -1,5 +1,3 @@
-'use strict'
-
 class Board { 
   constructor(cols, rows) {
     this.cols = cols

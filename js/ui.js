@@ -19,7 +19,7 @@ class UI {
     this.el.lines.textContent = lines
   }
   showStart() {
-    this.showOverlay('Tetris', 'Start')
+    this.showOverlay('Tetris', 'Fill complete lines to clear them', 'Start')
   }
   showPause() {
     this.showOverlay('Paused', 'Press P to continue', 'Continue')

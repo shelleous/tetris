@@ -1,5 +1,3 @@
-'use strict'
-
 //game settings
 const CONFIG = Object.freeze({
   COLS: 10,
