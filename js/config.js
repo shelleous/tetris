@@ -56,7 +56,7 @@ const SHAPES = Object.freeze({
   ],
 })
 
-const COLORS = Object.freeze({ //4
+const COLORS = Object.freeze({
   I: '#00f0f0',
   J: '#0000f0',
   L: '#f0a000',

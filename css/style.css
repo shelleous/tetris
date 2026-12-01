@@ -48,3 +48,40 @@ header {
 canvas {
   display: block;
 }
+
+.side {
+  width: 150px;
+}
+
+.side p {
+  margin: 0 0 8px;
+}
+
+.next-title {
+  margin-top: 20px !important;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  opacity: 0.95;
+  text-align: center;
+  line-height: normal;
+}
+.overlay[hidden] {
+  display: none;
+}
+
+#overlay-text {
+  white-space: pre-line;
+}
+
+.hint {
+  font-size: 14px;
+  opacity: 0.6;
+}

@@ -12,11 +12,29 @@
     <button id="theme-btn" type="button">Change theme</button>
   </header>
   <main class="game">
+    <aside class="side">
+      <p>Score: <b id="score">0</b></p>
+      <p>Score: <b id="level">1</b></p>
+      <p>Score: <b id="lines">0</b></p>
+
+      <p class="next-title">Next:</p>
+      <canvas id="next-canvas"></canvas>
+    </aside>
     <div class="board">
       <canvas id="board-canvas"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="overlay-title">Tetris</h2>
+        <p id="overlay-text"></p>
+        <button id="start-btn" type="button">Start</button>
+        <p class="hint">or press Enter</p>
+      </div>
     </div>
   </main>
   <script src="js/config.js"></script>
+  <script src="js/piece.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
