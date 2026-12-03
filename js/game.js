@@ -58,6 +58,28 @@ class Game {
         this.startLoop()
     }
 
+    togglePause() {
+        if (this.state === GameState.RUNNING) {
+            this.state = GameState.PAUSED
+            this.stopLoop()
+            this.sound.play('pause')
+            this.ui.showPause()
+        } else if (this.state === GameState.PAUSED) {
+            this.state = GameState.RUNNING
+            this.ui.hideOverlay()
+            this.sound.play('pause')
+            this.startLoop()
+        }
+    }
+
+    handleStartKey() {
+        if (this.state === GameState.PAUSED) {
+            this.togglePause()
+        } else {
+            this.start()
+        }
+    }
+
     gameOver() {
         this.state = GameState.OVER
         this.clearing = null
@@ -180,5 +202,49 @@ class Game {
             this.level = newLevel
             this.sound.play('levelup')
         }
+    }
+
+    move(dx) {
+        if (!this.canControl) return
+        if (this.board.isValid(this.piece, dx, 0)) {
+            this.piece.x += dx
+            this.sound.play('move')
+        }
+    }
+
+    rotate() {
+        if (!this.canControl) return
+        const rotated = Piece.rotate(this.piece.matrix)
+        for (const [dx, dy] of WALL_KICKS) {
+            if (this.board.isValid(this.piece, dx, dy, rotated)) {
+                this.piece.matrix = rotated
+                this.piece.x += dx
+                this.piece.y += dy
+                this.sound.play('rotate')
+                return
+            }
+        }
+    }
+    softDrop() {
+        if (!this.canControl) return
+
+        if (this.board.isValid(this.piece, 0, 1)) {
+            this.piece.y++
+            this.score += CONFIG.SOFT_DROP_SCORE
+            this.dropTimer = 0
+            this.ui.updateStats(this)
+        } else {
+            this.lockPiece
+        }
+    }
+
+    hardDrop() {
+        if (!this.canControl) this.return
+        const distance = this.board.dropDistance(this.piece)
+        this.piece.y += distance
+        this.score += distance * CONFIG.HARD_DROP_SCORE
+        this.sound.play('drop')
+        this.lockPiece(false)
+        this.ui.updateStats(this)
     }
 }

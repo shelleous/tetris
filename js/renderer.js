@@ -1,4 +1,3 @@
-
 class Renderer {
   constructor(boardCanvas, nextCanvas) {
     this.boardCtx = boardCanvas.getContext('2d')
