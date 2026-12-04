@@ -234,12 +234,12 @@ class Game {
             this.dropTimer = 0
             this.ui.updateStats(this)
         } else {
-            this.lockPiece
+            this.lockPiece()
         }
     }
 
     hardDrop() {
-        if (!this.canControl) this.return
+        if (!this.canControl) return
         const distance = this.board.dropDistance(this.piece)
         this.piece.y += distance
         this.score += distance * CONFIG.HARD_DROP_SCORE
