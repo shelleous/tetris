@@ -8,7 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const ui = new UI()
   const sound = new SoundManager()
   const game = new Game({renderer, ui, sound})
-  game.render()
+  
+  const theme = new ThemeManager(() => {
+    renderer.updateThemeColors()
+    game.render()
+  })
 
   new InputHandler({
     left: () => game.move(-1),
@@ -21,5 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
     start: () => game.handleStartKey(),
   })
   ui.onStartClick(() => game.handleStartKey())
+  ui.onThemeClick(() => theme.toggle())
   ui.showStart()
 })
